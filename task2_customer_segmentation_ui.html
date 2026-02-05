@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Customer Segmentation Using Clustering</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+        }
+        h2 {
+            text-align: center;
+            color: #555;
+            margin-top: -10px;
+        }
+        .cards {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 30px;
+        }
+        .card {
+            background: white;
+            width: 30%;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .card h3 {
+            margin-bottom: 10px;
+        }
+        .low { border-top: 5px solid #e74c3c; }
+        .mid { border-top: 5px solid #f1c40f; }
+        .high { border-top: 5px solid #2ecc71; }
+
+        canvas {
+            background: white;
+            margin-top: 40px;
+            padding: 15px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>👥 Customer Segmentation Using Clustering</h1>
+<h2>Srinitha Sights Pvt. Ltd.</h2>
+
+<!-- Customer Segment Cards -->
+<div class="cards">
+    <div class="card low">
+        <h3>Low Value Customers</h3>
+        <p>Low income</p>
+        <p>Low spending behavior</p>
+        <p><b>Count:</b> 120</p>
+    </div>
+
+    <div class="card mid">
+        <h3>Medium Value Customers</h3>
+        <p>Moderate income</p>
+        <p>Balanced spending</p>
+        <p><b>Count:</b> 200</p>
+    </div>
+
+    <div class="card high">
+        <h3>High Value Customers</h3>
+        <p>High income</p>
+        <p>High spending behavior</p>
+        <p><b>Count:</b> 80</p>
+    </div>
+</div>
+
+<!-- Bar Chart -->
+<canvas id="segmentChart"></canvas>
+
+<script>
+    const ctx = document.getElementById('segmentChart').getContext('2d');
+
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: ['Low Value', 'Medium Value', 'High Value'],
+            datasets: [{
+                label: 'Number of Customers',
+                data: [120, 200, 80],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    title: {
+                        display: true,
+                        text: 'Customer Count'
+                    }
+                }
+            }
+        }
+    });
+</script>
+
+</body>
+</html>
